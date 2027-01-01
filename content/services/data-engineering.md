@@ -19,4 +19,4 @@ fit = [
   "Your warehouse bill is growing faster than your data",
 ]
 +++
-We have built and operated production data platforms handling billions of rows a day. We bring the same discipline to your stack: idempotent pipelines, schema evolution, monitoring and alerting, and infrastructure as code — so the platform keeps running after we hand it over.
+We build data platforms the way they need to run in production: idempotent pipelines, schema evolution, monitoring and alerting, and infrastructure as code — so the platform keeps running after we hand it over.

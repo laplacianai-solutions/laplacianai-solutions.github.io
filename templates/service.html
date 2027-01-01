@@ -1,42 +1,39 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero hero-sm">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <a class="crumb" href="{{ get_url(path='/') }}#services">← All services</a>
-    <span class="card-ico big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons[page.extra.icon] | safe }}</svg></span>
-    <h1>{{ page.title }}</h1>
-    <p class="lead">{{ page.extra.tagline }}</p>
-    <div class="cta"><a class="btn" href="mailto:{{ config.extra.email }}?subject={{ page.title | urlencode }}%20enquiry">Discuss your project <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons["arrow"] | safe }}</svg></a></div>
+{% set services = get_section(path="services/_index.md") %}
+{% set_global links = [] %}
+{% for n in config.extra.map.nodes %}{% if n.slug == page.slug %}{% set_global links = n.links %}{% endif %}{% endfor %}
+<section class="page-head wrap">
+  <p class="crumb"><a href="{{ get_url(path='/') }}#services">Services</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.extra.tagline }}</p>
+  <a class="ts-button" href="mailto:{{ config.extra.email }}?subject={{ page.title | urlencode }}%20project">Email us about a project</a>
+</section>
+
+<section class="sec wrap detail">
+  <div>
+    <h2>What we deliver</h2>
+    <ul class="deliver">
+      {% for d in page.extra.deliverables %}<li>{{ d }}</li>{% endfor %}
+    </ul>
+  </div>
+  <div class="detail-side">
+    <h2>How we approach it</h2>
+    <div class="prose">{{ page.content | safe }}</div>
+    <h3>A good fit if</h3>
+    <ul class="fit">{% for f in page.extra.fit %}<li>{{ f }}</li>{% endfor %}</ul>
+    <h3>Tools we often use</h3>
+    <p class="tools">{{ page.extra.stack | join(sep=", ") }}</p>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap split">
-    <div>
-      <h2>What we deliver</h2>
-      <ul class="ticks">
-        {% for d in page.extra.deliverables %}<li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons["check"] | safe }}</svg><div>{{ d }}</div></li>{% endfor %}
-      </ul>
-    </div>
-    <div>
-      <h2>How we approach it</h2>
-      <div class="prose muted">{{ page.content | safe }}</div>
-      <h3 class="mt">A good fit if…</h3>
-      <ul class="dots">{% for f in page.extra.fit %}<li>{{ f }}</li>{% endfor %}</ul>
-      <h3 class="mt">Typical stack</h3>
-      <ul class="chips">{% for t in page.extra.stack %}<li>{{ t }}</li>{% endfor %}</ul>
-    </div>
-  </div>
-</section>
-<section class="sec sec-alt">
-  <div class="wrap">
-    <h2>Other services</h2>
-    <div class="mini-grid">
-      {% set services = get_section(path="services/_index.md") %}
-      {% for s in services.pages %}{% if s.path != page.path %}
-      <a class="mini" href="{{ s.permalink }}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons[s.extra.icon] | safe }}</svg><span>{{ s.title }}</span></a>
-      {% endif %}{% endfor %}
-    </div>
-  </div>
+
+<section class="sec wrap related" aria-labelledby="rel-h">
+  <h2 id="rel-h">Usually paired with</h2>
+  <ul class="catalogue">
+    {% for l in links %}{% for t in services.pages %}{% if t.slug == l %}
+    <li><a href="{{ t.permalink }}"><span class="cat-name">{{ t.title }}</span><span class="cat-desc">{{ t.description }}</span></a></li>
+    {% endif %}{% endfor %}{% endfor %}
+  </ul>
+  <p><a class="more" href="{{ get_url(path='/') }}#services">All services</a></p>
 </section>
 {% endblock content %}

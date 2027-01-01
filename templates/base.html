@@ -3,70 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% set page_title = config.title %}{% if page %}{% set page_title = page.title ~ " · " ~ config.title %}{% elif section and section.title and not section.path == "/" %}{% set page_title = section.title ~ " · " ~ config.title %}{% endif %}
+{% set page_title = config.title %}{% if page %}{% set page_title = page.title ~ " · " ~ config.title %}{% elif section and section.title and section.path != "/" %}{% set page_title = section.title ~ " · " ~ config.title %}{% endif %}
 {% set page_desc = config.description %}{% if page and page.description %}{% set page_desc = page.description %}{% elif section and section.description %}{% set page_desc = section.description %}{% endif %}
 <title>{{ page_title }}</title>
 <meta name="description" content="{{ page_desc }}">
-<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3eddf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121314" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="{{ config.title }}">
 <meta property="og:title" content="{{ page_title }}">
 <meta property="og:description" content="{{ page_desc }}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
 <link rel="canonical" href="{{ current_url | default(value=config.base_url) }}">
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
-<style>{{ load_data(path="static/style.css", format="plain") | safe }}</style>
+<link rel="preload" href="{{ get_url(path='fonts/bricolage-grotesque.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ get_url(path='fonts/public-sans.woff2') }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("{{ get_url(path='fonts/bricolage-grotesque.woff2') }}") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("{{ get_url(path='fonts/public-sans.woff2') }}") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+{{ load_data(path="static/style.css", format="plain") | safe }}
+</style>
+{% block head %}{% endblock head %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="{{ get_url(path='/') }}" aria-label="{{ config.title }} home">
-      <span class="mark" aria-hidden="true">∇²</span><span class="brand-name">Laplacian <b>AI Solutions</b></span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="{{ get_url(path='/') }}#services">Services</a>
-      <a href="{{ get_url(path='/') }}#process">Process</a>
-      <a href="{{ get_url(path='/') }}#engage">Engagement</a>
-      <a href="{{ get_url(path='/') }}#faq">FAQ</a>
-      <a class="btn btn-sm" href="{{ get_url(path='/') }}#contact">Start a project</a>
-    </nav>
-    <details class="menu">
-      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
-      <div class="menu-panel">
-        <a href="{{ get_url(path='/') }}#services">Services</a>
-        <a href="{{ get_url(path='/') }}#process">Process</a>
-        <a href="{{ get_url(path='/') }}#engage">Engagement</a>
-        <a href="{{ get_url(path='/') }}#faq">FAQ</a>
-        <a href="{{ get_url(path='/') }}#contact">Start a project</a>
-      </div>
-    </details>
-  </div>
+<header class="top">
+  <nav class="top-in" aria-label="Main">
+    <ul class="top-links top-left">
+      <li><a href="{{ get_url(path='/') }}#services">Services</a></li>
+      <li><a href="{{ get_url(path='/') }}#process">Process</a></li>
+    </ul>
+    <a class="brand" href="{{ get_url(path='/') }}" rel="home">Laplacian <span>AI Solutions</span></a>
+    <ul class="top-links top-right">
+      <li><a href="{{ get_url(path='/') }}#work-with-us">Pricing</a></li>
+      <li><a href="{{ get_url(path='/') }}#contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 {% block content %}{% endblock content %}
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <div>
-      <a class="brand" href="{{ get_url(path='/') }}"><span class="mark" aria-hidden="true">∇²</span><span class="brand-name">Laplacian <b>AI Solutions</b></span></a>
-      <p class="muted">{{ config.extra.tagline }}</p>
+    <div class="foot-brand">
+      <a class="brand" href="{{ get_url(path='/') }}">Laplacian <span>AI Solutions</span></a>
+      <p>{{ config.extra.tagline }}</p>
+      <p><a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a></p>
     </div>
-    <div class="foot-cols">
-      <div>
-        <h4>Services</h4>
+    <nav aria-label="Services">
+      <h2 class="foot-h">Services</h2>
+      <ul class="foot-list">
         {% set services = get_section(path="services/_index.md") %}
-        {% for s in services.pages %}<a href="{{ s.permalink }}">{{ s.title }}</a>{% endfor %}
-      </div>
-      <div>
-        <h4>Company</h4>
-        <a href="{{ get_url(path='/') }}#process">How we work</a>
-        <a href="{{ get_url(path='/') }}#engage">Engagement models</a>
-        <a href="{{ get_url(path='/') }}#contact">Contact</a>
-        <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
-      </div>
-    </div>
+        {% for s in services.pages %}<li><a href="{{ s.permalink }}">{{ s.title }}</a></li>{% endfor %}
+      </ul>
+    </nav>
   </div>
-  <div class="wrap copy muted">© {{ now() | date(format="%Y") }} {{ config.title }}. All rights reserved.</div>
+  <p class="wrap foot-copy">© {{ now() | date(format="%Y") }} {{ config.title }}. No cookies, no trackers.</p>
 </footer>
 </body>
 </html>
