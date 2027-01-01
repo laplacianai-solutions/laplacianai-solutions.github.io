@@ -1,5 +1,5 @@
-# Overridden at deploy time with the real GitHub Pages URL (see .github/workflows/deploy.yml).
-base_url = "https://laplacianai.com"
+# GitHub Pages URL. The deploy workflow passes the same value, so links always match where the site is served.
+base_url = "https://dataengineervishal.github.io/laplacian-ai-website"
 title = "Laplacian AI Solutions"
 description = "AI, data engineering, machine learning, analytics, automation, cloud and software engineering for growing companies."
 default_language = "en"
@@ -12,7 +12,7 @@ generate_feeds = false
 smart_punctuation = true
 
 [extra]
-email = "hello@laplacianai.com"
+email = "sridharvishal96@gmail.com"
 tagline = "A small engineering studio for data, AI and software."
 
 # Service map on the home page: nodes are services, edges are real working dependencies.
