@@ -1,5 +1,5 @@
 # GitHub Pages URL. The deploy workflow passes the same value, so links always match where the site is served.
-base_url = "https://dataengineervishal.github.io/laplacian-ai-website"
+base_url = "https://laplacianai-solutions.github.io"
 title = "Laplacian AI Solutions"
 description = "AI, data engineering, machine learning, analytics, automation, cloud and software engineering for growing companies."
 default_language = "en"
