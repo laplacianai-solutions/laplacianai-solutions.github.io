@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero hero-sm">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <a class="crumb" href="{{ get_url(path='/') }}#services">← All services</a>
+    <span class="card-ico big"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons[page.extra.icon] | safe }}</svg></span>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.extra.tagline }}</p>
+    <div class="cta"><a class="btn" href="mailto:{{ config.extra.email }}?subject={{ page.title | urlencode }}%20enquiry">Discuss your project <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons["arrow"] | safe }}</svg></a></div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap split">
+    <div>
+      <h2>What we deliver</h2>
+      <ul class="ticks">
+        {% for d in page.extra.deliverables %}<li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons["check"] | safe }}</svg><div>{{ d }}</div></li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h2>How we approach it</h2>
+      <div class="prose muted">{{ page.content | safe }}</div>
+      <h3 class="mt">A good fit if…</h3>
+      <ul class="dots">{% for f in page.extra.fit %}<li>{{ f }}</li>{% endfor %}</ul>
+      <h3 class="mt">Typical stack</h3>
+      <ul class="chips">{% for t in page.extra.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+<section class="sec sec-alt">
+  <div class="wrap">
+    <h2>Other services</h2>
+    <div class="mini-grid">
+      {% set services = get_section(path="services/_index.md") %}
+      {% for s in services.pages %}{% if s.path != page.path %}
+      <a class="mini" href="{{ s.permalink }}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ config.extra.icons[s.extra.icon] | safe }}</svg><span>{{ s.title }}</span></a>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock content %}

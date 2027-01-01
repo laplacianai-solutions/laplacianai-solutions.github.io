@@ -1,0 +1,31 @@
+# Overridden at deploy time with the real GitHub Pages URL (see .github/workflows/deploy.yml).
+base_url = "https://laplacianai.com"
+title = "Laplacian AI Solutions"
+description = "AI, data engineering, machine learning, analytics, automation, cloud and software engineering for growing companies."
+default_language = "en"
+compile_sass = false
+minify_html = true
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+email = "hello@laplacianai.com"
+tagline = "AI, data & software — engineered to ship."
+
+# SVG path data for inline icons (24x24, stroke).
+[extra.icons]
+ai = '<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5M2 12h3M19 12h3"/>'
+data = '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6M5 11.5v7c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-7"/>'
+ml = '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3.5M7 17l3-3.5M14 10.5L17 7M14 13.5l3 3.5"/>'
+chart = '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-6"/>'
+bolt = '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>'
+cloud = '<path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9a4.5 4.5 0 01-1 9H7z"/>'
+server = '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>'
+web = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/>'
+mobile = '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'
+chain = '<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>'
+arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>'
+check = '<path d="M5 12.5l4.5 4.5L19 7"/>'

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set page_title = config.title %}{% if page %}{% set page_title = page.title ~ " · " ~ config.title %}{% elif section and section.title and not section.path == "/" %}{% set page_title = section.title ~ " · " ~ config.title %}{% endif %}
+{% set page_desc = config.description %}{% if page and page.description %}{% set page_desc = page.description %}{% elif section and section.description %}{% set page_desc = section.description %}{% endif %}
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{{ current_url | default(value=config.base_url) }}">
+<link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+<style>{{ load_data(path="static/style.css", format="plain") | safe }}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="{{ get_url(path='/') }}" aria-label="{{ config.title }} home">
+      <span class="mark" aria-hidden="true">∇²</span><span class="brand-name">Laplacian <b>AI Solutions</b></span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="{{ get_url(path='/') }}#services">Services</a>
+      <a href="{{ get_url(path='/') }}#process">Process</a>
+      <a href="{{ get_url(path='/') }}#engage">Engagement</a>
+      <a href="{{ get_url(path='/') }}#faq">FAQ</a>
+      <a class="btn btn-sm" href="{{ get_url(path='/') }}#contact">Start a project</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="menu-panel">
+        <a href="{{ get_url(path='/') }}#services">Services</a>
+        <a href="{{ get_url(path='/') }}#process">Process</a>
+        <a href="{{ get_url(path='/') }}#engage">Engagement</a>
+        <a href="{{ get_url(path='/') }}#faq">FAQ</a>
+        <a href="{{ get_url(path='/') }}#contact">Start a project</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+{% block content %}{% endblock content %}
+</main>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <a class="brand" href="{{ get_url(path='/') }}"><span class="mark" aria-hidden="true">∇²</span><span class="brand-name">Laplacian <b>AI Solutions</b></span></a>
+      <p class="muted">{{ config.extra.tagline }}</p>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <h4>Services</h4>
+        {% set services = get_section(path="services/_index.md") %}
+        {% for s in services.pages %}<a href="{{ s.permalink }}">{{ s.title }}</a>{% endfor %}
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="{{ get_url(path='/') }}#process">How we work</a>
+        <a href="{{ get_url(path='/') }}#engage">Engagement models</a>
+        <a href="{{ get_url(path='/') }}#contact">Contact</a>
+        <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap copy muted">© {{ now() | date(format="%Y") }} {{ config.title }}. All rights reserved.</div>
+</footer>
+</body>
+</html>
